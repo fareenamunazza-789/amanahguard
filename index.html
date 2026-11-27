@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmanahGuard by Munazza — Quranic Ethics & AI Cyber-Fraud Shield</title>
+  <meta name="description" content="AmanahGuard by Munazza: A free public utility tool built for Quran Expo 2026 (Basavakalyan) uniting Surah An-Nisa 4:29 with AI & cyber-fraud protection." />
+
+  <!-- Tailwind CSS Play CDN for zero-build static hosting -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#064E3B',
+            emeraldRich: '#065F46',
+            emeraldBright: '#10B981',
+            goldWarm: '#D97706',
+            goldLight: '#F59E0B',
+            goldSoft: '#FEF3C7',
+            ivoryBg: '#F6F9F7'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            arabic: ['Amiri', 'Traditional Arabic', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Optional Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-ivoryBg text-slate-800 antialiased min-h-screen flex flex-col islamic-lattice-bg">
+
+  <!-- TOP EXPO INSTRUCTION BAR -->
+  <div class="bg-emerald-950 text-amber-100 border-b border-amber-500/30 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40" data-i18n="expoBadge">
+          Quran Expo 2026 • Basavakalyan
+        </span>
+        <span class="text-emerald-100 font-medium" data-i18n="expoInstruction">
+          Kiosk & Mobile Guide: 1) Paste any suspicious message to scan, 2) Play the 5-round Scam Simulator, 3) Save the 5 Golden Rules!
+        </span>
+      </div>
+      <div class="text-amber-300/90 font-semibold whitespace-nowrap" data-i18n="freeUtilityBadge">
+        100% Free & Offline-Safe Public Utility
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white shadow-lg border-b-4 border-amber-500 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-md flex-shrink-0">
+          <div class="w-full h-full rounded-[14px] bg-emerald-950 flex items-center justify-center relative">
+            <!-- Bold Shield + Islamic Star SVG -->
+            <svg class="w-8 h-8 sm:w-9 sm:h-9 text-amber-400" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9.5 12.2L11.3 14L15 9.8" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
+            AmanahGuard <span class="text-amber-400">by Munazza</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-emerald-200 font-medium" data-i18n="subtitle">
+            Quranic Ethics &amp; AI Cyber-Fraud Shield
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls: Language Toggle & Sound Mute/Unmute -->
+      <div class="flex items-center gap-2.5">
+        <!-- Language Toggle -->
+        <div class="inline-flex rounded-xl bg-emerald-950/80 p-1 border border-emerald-700/80" role="group" aria-label="Language selection">
+          <button id="langEnBtn" type="button" onclick="setLanguage('en')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-amber-500 text-emerald-950 shadow-sm min-h-[40px]">
+            English
+          </button>
+          <button id="langHiBtn" type="button" onclick="setLanguage('hi')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-emerald-100 hover:text-white min-h-[40px]">
+            Hindi / Urdu
+          </button>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" type="button" onclick="toggleSound()" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-950 border border-emerald-700/80 text-xs sm:text-sm font-bold text-amber-300 transition-all min-h-[44px]" title="Toggle sound effects">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline" data-i18n="soundOn">Sound On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- QURANIC ANCHOR BANNER -->
+  <section class="max-w-6xl w-full mx-auto px-4 pt-5 pb-2">
+    <div class="bg-white rounded-2xl border border-emerald-200/90 shadow-sm p-4 sm:p-5 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-amber-500 to-emerald-700"></div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pl-2">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">
+              <span>📖</span> <span data-i18n="quranAnchorTitle">Surah An-Nisa 4:29 • Foundation of Digital Amanah</span>
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 font-medium leading-relaxed" data-i18n="quranAnchorText">
+            “O believers! Do not consume one another’s wealth unjustly, but only in lawful business by mutual consent.”
+          </p>
+        </div>
+        <div class="lg:text-right flex-shrink-0">
+          <p dir="rtl" lang="ar" class="font-arabic text-xl sm:text-2xl text-emerald-900 leading-loose">
+            لَا تَأْكُلُوا أَمْوَالَكُم بَيْنَكُم بِالْبَاطِلِ إِلَّا أَن تَكُونَ تِجَارَةً عَن تَرَاضٍ مِّنكُمْ
+          </p>
+          <p class="text-xs text-amber-700 font-semibold" data-i18n="quranAnchorNote">
+            Scams, phishing &amp; AI voice fraud violate mutual consent and are Batil (unjust wealth).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN NAVIGATION TABS -->
+  <nav class="max-w-6xl w-full mx-auto px-4 pt-3 pb-2" aria-label="Main features">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white/90 p-2 rounded-2xl border border-emerald-200 shadow-sm">
+      <button id="tabBtn-analyzer" type="button" onclick="switchTab('analyzer')" class="tab-btn active-tab flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl text-sm sm:text-base font-bold transition-all min-h-[54px]">
+        <span class="text-xl" aria-hidden="true">🔍</span>
+        <span data-i18n="tab1">1. Scam Message Analyzer</span>
+      </button>
+      <button id="tabBtn-simulator" type="button" onclick="switchTab('simulator')" class="tab-btn flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl text-sm sm:text-base font-bold transition-all min-h-[54px]">
+        <span class="text-xl" aria-hidden="true">📱</span>
+        <span data-i18n="tab2">2. "Spot the Scam" Game</span>
+      </button>
+      <button id="tabBtn-rules" type="button" onclick="switchTab('rules')" class="tab-btn flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl text-sm sm:text-base font-bold transition-all min-h-[54px]">
+        <span class="text-xl" aria-hidden="true">🛡️</span>
+        <span data-i18n="tab3">3. Golden Rules Checklist</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-4 flex-1">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: LIVE SCAM & MESSAGE ANALYZER                       -->
+    <!-- ========================================================= -->
+    <section id="panel-analyzer" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Input & Samples -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-emerald-200 shadow-md p-5 sm:p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950" data-i18n="analyzerTitle">
+                Live Scam &amp; Message Analyzer
+              </h2>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="analyzerDesc">
+                Paste any suspicious WhatsApp forward, SMS, job offer, crypto plan, or payment link below for an instant offline safety scan.
+              </p>
+            </div>
+            <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+              100% Private
+            </span>
+          </div>
+
+          <!-- Try Sample Buttons -->
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="trySamplesLabel">
+              Try Instant Samples (Tap to Test):
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="loadSample('kyc')" class="sample-btn text-left px-3.5 py-3 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-900 text-xs sm:text-sm font-bold transition-all flex items-center gap-2 min-h-[48px]">
+                <span>🏦</span>
+                <span data-i18n="sampleKyc">Fake Bank KYC SMS</span>
+              </button>
+              <button type="button" onclick="loadSample('scheme')" class="sample-btn text-left px-3.5 py-3 rounded-xl border border-amber-200 bg-amber-50/80 hover:bg-amber-100 text-amber-950 text-xs sm:text-sm font-bold transition-all flex items-center gap-2 min-h-[48px]">
+                <span>📈</span>
+                <span data-i18n="sampleScheme">200% Guaranteed Return Scheme</span>
+              </button>
+              <button type="button" onclick="loadSample('upi')" class="sample-btn text-left px-3.5 py-3 rounded-xl border border-orange-200 bg-orange-50/80 hover:bg-orange-100 text-orange-950 text-xs sm:text-sm font-bold transition-all flex items-center gap-2 min-h-[48px]">
+                <span>📲</span>
+                <span data-i18n="sampleUpi">Fake UPI Prize QR</span>
+              </button>
+              <button type="button" onclick="loadSample('genuine')" class="sample-btn text-left px-3.5 py-3 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:bg-emerald-100 text-emerald-950 text-xs sm:text-sm font-bold transition-all flex items-center gap-2 min-h-[48px]">
+                <span>🧾</span>
+                <span data-i18n="sampleGenuine">Genuine Store Receipt</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Textarea -->
+          <div class="space-y-2">
+            <label for="messageInput" class="block text-sm font-bold text-slate-700" data-i18n="pasteLabel">
+              Message, Offer, or Link to Inspect:
+            </label>
+            <textarea id="messageInput" rows="6" class="w-full rounded-xl border-2 border-emerald-200 focus:border-emerald-700 focus:ring-4 focus:ring-emerald-500/15 p-3.5 text-sm sm:text-base text-slate-800 placeholder-slate-400 transition-all" placeholder="Paste WhatsApp message, SMS, crypto offer, or URL here..."></textarea>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="analyzeBtn" type="button" onclick="analyzeCurrentMessage()" class="flex-1 bg-gradient-to-r from-emerald-800 to-emerald-700 hover:from-emerald-900 hover:to-emerald-800 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all text-base flex items-center justify-center gap-2 min-h-[54px]">
+              <span>🛡️</span>
+              <span data-i18n="analyzeBtn">Analyze Message Safety</span>
+            </button>
+            <button type="button" onclick="clearAnalyzer()" class="px-5 py-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-sm sm:text-base transition-all min-h-[54px]" data-i18n="clearBtn">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Analysis Output -->
+        <div id="analyzerResultCard" class="lg:col-span-6 bg-white rounded-2xl border border-emerald-200 shadow-md p-5 sm:p-6 space-y-5">
+          <!-- Placeholder state before first analysis -->
+          <div id="analyzerEmptyState" class="text-center py-10 px-4 space-y-4">
+            <div class="w-20 h-20 mx-auto rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center text-4xl">
+              ⚖️
+            </div>
+            <h3 class="text-lg font-extrabold text-emerald-950" data-i18n="emptyResultTitle">
+              Ready to Scan Any Message
+            </h3>
+            <p class="text-sm text-slate-600 max-w-md mx-auto" data-i18n="emptyResultDesc">
+              Tap one of the 4 sample buttons on the left or paste a real WhatsApp/SMS message to inspect its Halal &amp; Trust Score, red flags, and Quranic guidance.
+            </p>
+          </div>
+
+          <!-- Populated Analysis Results -->
+          <div id="analyzerOutput" class="hidden space-y-5">
+            <!-- Score Meter Header -->
+            <div class="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl border" id="scoreSummaryBox">
+              <!-- Circular Gauge -->
+              <div class="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+                <svg class="w-28 h-28 -rotate-90" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#E2E8F0" stroke-width="12" />
+                  <circle id="scoreRing" cx="60" cy="60" r="50" fill="none" stroke="#10B981" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-700" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="scoreNumber" class="text-2xl font-extrabold text-slate-900">0%</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="trustLabel">Trust</span>
+                </div>
+              </div>
+
+              <div class="flex-1 text-center sm:text-left space-y-1.5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500" data-i18n="meterTitle">
+                  Halal &amp; Trust Score
+                </div>
+                <div id="verdictBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-extrabold">
+                  <!-- Verdict injected -->
+                </div>
+                <p id="verdictTagline" class="text-sm font-semibold text-slate-700"></p>
+              </div>
+            </div>
+
+            <!-- Exact Red Flags Found -->
+            <div class="space-y-2.5">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+                <span>🚩</span>
+                <span data-i18n="redFlagsTitle">Exact Red Flags &amp; Signals Detected</span>
+              </h3>
+              <div id="flagsList" class="space-y-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Bilingual Explanation: Simple English + Hindi/Urdu -->
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700" data-i18n="whyTitle">
+                Why This Is Unsafe / Safe (English &amp; Hindi/Urdu)
+              </h3>
+              <div class="space-y-2 text-sm leading-relaxed">
+                <div class="p-3 bg-white rounded-lg border border-slate-200">
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded mr-1.5">English</span>
+                  <span id="explainEn" class="text-slate-700 font-medium"></span>
+                </div>
+                <div class="p-3 bg-white rounded-lg border border-amber-200">
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-100 px-2 py-0.5 rounded mr-1.5">Hindi / Urdu</span>
+                  <span id="explainHi" class="text-slate-700 font-medium"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Relevant Quranic Ethical Principle -->
+            <div class="bg-gradient-to-br from-emerald-950 to-emerald-900 text-white rounded-xl p-4 border border-amber-500/40 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300" data-i18n="quranPrincipleLabel">
+                  Relevant Quranic Ethical Principle
+                </span>
+                <span id="quranRefBadge" class="text-xs font-bold bg-amber-500/20 text-amber-200 px-2.5 py-0.5 rounded-full border border-amber-400/30"></span>
+              </div>
+              <p id="quranPrincipleEn" class="text-sm text-emerald-50 font-medium leading-relaxed"></p>
+              <p id="quranPrincipleHi" class="text-xs text-amber-200/95 font-medium leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: "SPOT THE SCAM" INTERACTIVE SIMULATOR              -->
+    <!-- ========================================================= -->
+    <section id="panel-simulator" class="tab-panel hidden space-y-6">
+
+      <!-- Simulator Top HUD -->
+      <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950" data-i18n="simTitle">
+            “Spot the Scam” Interactive Simulator
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600" data-i18n="simSubtitle">
+            Protect your virtual ₹50,000 Amanah Wallet across 5 realistic mobile scenarios!
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Virtual Wallet -->
+          <div class="bg-emerald-950 text-white px-4 py-2.5 rounded-xl border border-amber-400/50 flex items-center gap-2.5 shadow-sm">
+            <span class="text-xl" aria-hidden="true">💼</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold" data-i18n="walletLabel">Amanah Wallet</div>
+              <div id="walletAmount" class="text-lg sm:text-xl font-extrabold text-white">₹50,000</div>
+            </div>
+          </div>
+
+          <!-- Progress Counter -->
+          <div class="bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-xl text-center">
+            <div class="text-[10px] uppercase tracking-wider text-emerald-700 font-bold" data-i18n="roundLabel">Scenario</div>
+            <div id="roundCounter" class="text-lg font-extrabold text-emerald-950">0 / 5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator Intro Screen -->
+      <div id="simIntroScreen" class="bg-white rounded-2xl border border-emerald-200 shadow-md p-6 sm:p-10 text-center space-y-5 max-w-3xl mx-auto">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 text-amber-400 flex items-center justify-center text-4xl shadow-md">
+          📱
+        </div>
+        <h3 class="text-2xl font-extrabold text-emerald-950" data-i18n="simIntroTitle">
+          Can You Defend ₹50,000 in 15 Seconds Per Alert?
+        </h3>
+        <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed" data-i18n="simIntroDesc">
+          You will face 5 live mobile situations: an incoming UPI collect trap, an AI-cloned relative voice call, a fake part-time job offer, a genuine bank alert, and an urgent KYC/prize QR. Decide fast before the 15-second timer runs out!
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-bold text-slate-700 max-w-xl mx-auto pt-1">
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">⏱️ 15s Timer</div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">🎙️ AI Voice Test</div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">📲 UPI Collect Trap</div>
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">🏅 Guardian Badge</div>
+        </div>
+        <button type="button" onclick="startSimulator()" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-800 to-emerald-700 hover:from-emerald-900 hover:to-emerald-800 text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all min-h-[58px]">
+          <span>🚀</span>
+          <span data-i18n="startGameBtn">Start 5-Scenario Challenge</span>
+        </button>
+      </div>
+
+      <!-- Active Gameplay Screen -->
+      <div id="simPlayScreen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Virtual Smartphone Mockup -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="phone-frame w-full max-w-[370px] bg-slate-900 rounded-[2.6rem] p-3 shadow-2xl border-4 border-slate-800">
+            <!-- Phone Inner Screen -->
+            <div class="bg-slate-50 rounded-[2rem] overflow-hidden flex flex-col min-h-[490px] border border-slate-700">
+              <!-- Status Bar -->
+              <div class="bg-slate-900 text-white px-5 py-2.5 flex items-center justify-between text-xs font-semibold">
+                <span>Amanah 5G</span>
+                <span class="w-16 h-3.5 bg-black rounded-full"></span>
+                <span>🔋 94%</span>
+              </div>
+
+              <!-- 15-Second Countdown Bar -->
+              <div class="bg-slate-200 px-4 py-2 border-b border-slate-300">
+                <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                  <span class="text-slate-700" data-i18n="timerLabel">Decision Timer</span>
+                  <span id="timerText" class="text-emerald-800 tabular-nums">15s</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-300 rounded-full overflow-hidden">
+                  <div id="timerBar" class="h-full bg-emerald-600 transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <!-- Dynamic Phone App UI -->
+              <div id="phoneScreenContent" class="flex-1 p-4 flex flex-col justify-between gap-3">
+                <!-- Populated dynamically per scenario -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decision Controls & Feedback Panel -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="bg-white rounded-2xl border border-emerald-200 shadow-md p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="scenarioTag" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
+                Scenario 1 of 5
+              </span>
+              <span id="scenarioRiskTag" class="text-xs font-bold text-slate-500"></span>
+            </div>
+
+            <h3 id="scenarioTitle" class="text-xl font-extrabold text-emerald-950"></h3>
+            <p id="scenarioContext" class="text-sm text-slate-600 leading-relaxed"></p>
+
+            <!-- Action Buttons -->
+            <div id="simDecisionButtons" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button id="btnTrustProceed" type="button" onclick="handleSimChoice('trust')" class="py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 min-h-[60px]">
+                <span>✅</span>
+                <span data-i18n="btnTrust">TRUST &amp; PROCEED</span>
+              </button>
+              <button id="btnBlockReport" type="button" onclick="handleSimChoice('block')" class="py-4 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 min-h-[60px]">
+                <span>🚫</span>
+                <span data-i18n="btnBlock">BLOCK &amp; REPORT</span>
+              </button>
+            </div>
+
+            <!-- Feedback Box (appears after user decides or timer expires) -->
+            <div id="simFeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 id="simFeedbackHeading" class="text-base sm:text-lg font-extrabold"></h4>
+                <span id="simWalletDelta" class="text-sm font-extrabold px-2.5 py-1 rounded-lg"></span>
+              </div>
+              <p id="simFeedbackTextEn" class="text-sm text-slate-800 font-medium leading-relaxed"></p>
+              <p id="simFeedbackTextHi" class="text-xs sm:text-sm text-slate-700 bg-white/80 p-2.5 rounded-lg border border-slate-200 font-medium leading-relaxed"></p>
+              <div id="simQuranNote" class="text-xs font-bold text-emerald-900 bg-emerald-100/80 p-2.5 rounded-lg border border-emerald-200"></div>
+
+              <button id="simNextBtn" type="button" onclick="nextScenario()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white font-extrabold text-base shadow transition-all min-h-[52px]">
+                Next Scenario →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator Completion / Certificate Screen -->
+      <div id="simEndScreen" class="hidden max-w-3xl mx-auto bg-white rounded-3xl border-2 border-amber-400 shadow-xl p-6 sm:p-8 space-y-6 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wider border border-amber-300">
+          <span>🏆</span>
+          <span data-i18n="simCompleteBadge">Challenge Completed</span>
+        </div>
+
+        <!-- Certificate Card Preview -->
+        <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white rounded-2xl p-6 sm:p-8 border-4 border-amber-400/80 shadow-lg relative overflow-hidden">
+          <div class="space-y-3 relative z-10">
+            <div class="text-3xl sm:text-4xl">🛡️✨</div>
+            <div class="text-xs uppercase tracking-[0.2em] text-amber-300 font-bold">Quran Expo 2026 • Basavakalyan</div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+              Certified Digital Guardian
+            </h3>
+            <p class="text-amber-300 font-bold text-sm sm:text-base">
+              Verified by AmanahGuard by Munazza
+            </p>
+            <div id="certUserNameDisplay" class="text-xl font-extrabold text-emerald-200 pt-1">
+              Expo Visitor
+            </div>
+            <div class="grid grid-cols-2 gap-3 max-w-md mx-auto pt-3">
+              <div class="bg-emerald-950/70 rounded-xl p-3 border border-emerald-700">
+                <div class="text-[11px] text-emerald-300 uppercase font-bold" data-i18n="finalWalletLabel">Protected Wallet</div>
+                <div id="finalWalletDisplay" class="text-xl font-extrabold text-white">₹50,000</div>
+              </div>
+              <div class="bg-emerald-950/70 rounded-xl p-3 border border-emerald-700">
+                <div class="text-[11px] text-emerald-300 uppercase font-bold" data-i18n="finalAccuracyLabel">Scam Defense</div>
+                <div id="finalAccuracyDisplay" class="text-xl font-extrabold text-amber-300">5 / 5</div>
+              </div>
+            </div>
+            <p class="text-xs text-emerald-200/90 pt-2">
+              Surah An-Nisa 4:29 • “Protect wealth with honesty, verification, and mutual consent.”
+            </p>
+          </div>
+        </div>
+
+        <!-- Personalize Certificate Name -->
+        <div class="max-w-md mx-auto space-y-2 text-left">
+          <label for="guardianNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600" data-i18n="certNameLabel">
+            Enter Your Name for the Downloadable Badge:
+          </label>
+          <input id="guardianNameInput" type="text" maxlength="36" oninput="updateCertName(this.value)" placeholder="e.g., Ayesha / Farhan (Basavakalyan)" class="w-full px-4 py-3 rounded-xl border-2 border-emerald-200 focus:border-emerald-700 outline-none text-sm font-semibold" />
+        </div>
+
+        <!-- Download / Share / Replay Buttons -->
+        <div class="flex flex-col sm:flex-row justify-center gap-3">
+          <button type="button" onclick="downloadGuardianBadge()" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 min-h-[52px]">
+            <span>⬇️</span>
+            <span data-i18n="downloadBadgeBtn">Download Guardian Badge (PNG)</span>
+          </button>
+          <button type="button" onclick="shareGuardianResult()" class="px-6 py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 min-h-[52px]">
+            <span>📤</span>
+            <span data-i18n="shareBadgeBtn">Share Achievement</span>
+          </button>
+          <button type="button" onclick="startSimulator()" class="px-6 py-3.5 rounded-xl border-2 border-emerald-300 hover:bg-emerald-50 text-emerald-900 font-extrabold text-sm sm:text-base transition-all min-h-[52px]" data-i18n="playAgainBtn">
+            Play Again
+          </button>
+        </div>
+        <p id="shareToast" class="hidden text-sm font-bold text-emerald-700"></p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: GOLDEN RULES OF DIGITAL AMANAH                     -->
+    <!-- ========================================================= -->
+    <section id="panel-rules" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-emerald-200 shadow-md p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950" data-i18n="rulesTitle">
+              5 Golden Rules of Digital Amanah
+            </h2>
+            <p class="text-sm text-slate-600 mt-1" data-i18n="rulesSubtitle">
+              Check off each protection habit and save your family safety pledge.
+            </p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 flex items-center gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700" data-i18n="pledgeProgressLabel">Pledge Progress</div>
+              <div id="rulesProgressText" class="text-lg font-extrabold text-emerald-950">0 / 5 Rules Checked</div>
+            </div>
+            <span id="rulesCrownIcon" class="text-2xl">🛡️</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="rulesProgressBar" class="h-full bg-gradient-to-r from-emerald-700 to-amber-500 transition-all duration-500" style="width: 0%;"></div>
+        </div>
+
+        <!-- Checklist Cards Container -->
+        <div id="goldenRulesList" class="space-y-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- All-5 Celebration Banner -->
+        <div id="rulesCompleteBanner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-900 to-emerald-800 text-white p-4 sm:p-5 border-2 border-amber-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🌟</span>
+            <div>
+              <h4 class="font-extrabold text-amber-300" data-i18n="allRulesTitle">MashaAllah! All 5 Golden Rules Pledged!</h4>
+              <p class="text-xs sm:text-sm text-emerald-100" data-i18n="allRulesDesc">You are ready to protect your family &amp; wealth as a Digital Amanah Guardian.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Save & Download Actions -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap gap-3 w-full sm:w-auto">
+            <button type="button" onclick="saveChecklistNow()" class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-sm shadow transition-all flex items-center justify-center gap-2 min-h-[50px]">
+              <span>💾</span>
+              <span data-i18n="saveChecklistBtn">Save My Checklist</span>
+            </button>
+            <button type="button" onclick="downloadRulesCard()" class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold text-sm shadow transition-all flex items-center justify-center gap-2 min-h-[50px]">
+              <span>🖼️</span>
+              <span data-i18n="downloadRulesBtn">Download Pocket Card (PNG)</span>
+            </button>
+          </div>
+          <button type="button" onclick="resetChecklist()" class="text-xs font-bold text-slate-500 hover:text-rose-600 underline py-2" data-i18n="resetRulesBtn">
+            Reset Checklist
+          </button>
+        </div>
+        <p id="rulesSaveToast" class="hidden text-sm font-bold text-emerald-700"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-emerald-950 text-emerald-100 border-t-4 border-amber-500 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-center space-y-2">
+      <p class="text-sm sm:text-base font-extrabold text-white tracking-wide">
+        AmanahGuard by Munazza | Powered by Amanah Tech • Free Public Utility Forever
+      </p>
+      <p class="text-xs text-emerald-300/90" data-i18n="footerSub">
+        Created for Quran Expo 2026 (Basavakalyan) • 100% Client-Side Privacy • Report Real Cyber Frauds in India at 1930 or cybercrime.gov.in
+      </p>
+    </div>
+  </footer>
+
+  <!-- Hidden Canvas for Certificate & Pocket Card PNG Generation -->
+  <canvas id="exportCanvas" class="hidden" width="1200" height="750"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
